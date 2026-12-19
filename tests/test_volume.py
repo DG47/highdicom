@@ -1068,6 +1068,19 @@ def test_match_geometry_failure_rotation():
         vol.match_geometry(geometry)
 
 
+def test_geometry_equal_frame_of_reference():
+    vol, _ = read_multiframe_ct_volume()
+
+    geometry = VolumeGeometry(
+        vol.affine,
+        vol.spatial_shape,
+        coordinate_system="PATIENT",
+        frame_of_reference_uid=UID(),
+    )
+
+    assert not vol.geometry_equal(geometry)
+
+
 def test_swap_axes():
     vol, _ = read_multiframe_ct_volume()
 
